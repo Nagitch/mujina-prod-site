@@ -95,3 +95,16 @@ The full audit found six advisories (two moderate, four low) in build dependenci
 With the updated lockfile, frozen installation, install-hook policy checks, all 19 tests, app/worker type checks, lint and the complete `verify:build` passed. The local Chromium tag/offline/update scenarios above were rerun successfully against the regenerated output, with no recorded runtime errors.
 
 The final full audit still exits nonzero with **one low advisory**, [deepmerge prototype poisoning](https://github.com/advisories/GHSA-gcqx-w48m-w2h4), via `@sveltejs/vite-plugin-svelte` 7.3.1 → deepmerge 4.3.1. The registry and advisory list no patched release as of this review. Inspection of the plugin's `src/utils/options.js` found use in merging build/plugin configuration from defaults and repository-controlled configuration; no request-data path was identified in this site, and deepmerge was absent from the inspected Node/Vercel runtime output. This limits the identified exposure but does not fix the dependency advisory. No audit finding is ignored. Recheck when deepmerge publishes a fix or the Svelte plugin replaces it.
+
+## 2026-12-08 advisory refresh
+
+Refresh cross-spawn to 7.1.2, minimatch 11 to 11.0.11 and terser to 5.51.4
+in the lockfile. No direct dependency ranges or install-hook permissions change.
+
+The SvelteKit Vercel adapter's tracer still uses `@mapbox/node-pre-gyp@2.0.3`,
+which declares tar 7. Scope the tar 8.1.5 override to that one parent and patch
+its archive calls to use the tar 8 Promise and input APIs. A normal local
+package/install round trip checks the actual transitive CLI without a native
+binary or a network download. Remote HTTP and authenticated S3 paths are not
+exercised by that test. Remove the patch and override together when the tracer
+no longer uses this release or its upstream dependency supports patched tar.

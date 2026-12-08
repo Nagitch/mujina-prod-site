@@ -8,6 +8,8 @@ import process from 'node:process'
 
 // Real tarball installs in fresh stores ensure cached hooks cannot mask a bypass.
 const policy = readFileSync(new URL('../pnpm-workspace.yaml', import.meta.url), 'utf8')
+// The synthetic packages have no production patches; keep hook policy intact.
+const fixturePolicy = policy.replace(/^patchedDependencies:\n(?:[ \t][^\n]*\n)*/m, '')
 const { packageManager } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)))
 const pnpm = process.env.npm_execpath
 assert(pnpm, 'Run this check with pnpm verify:install-policy')
@@ -60,7 +62,7 @@ try {
       packageManager,
       dependencies: { [name]: version },
     }))
-    writeFileSync(join(project, 'pnpm-workspace.yaml'), policy)
+    writeFileSync(join(project, 'pnpm-workspace.yaml'), fixturePolicy)
     let output = ''
     let status
     try {
