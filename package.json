@@ -58,7 +58,7 @@
     "@unocss/eslint-plugin": "^66.14.0",
     "@unocss/extractor-svelte": "^66.14.0",
     "@xmldom/xmldom": "0.9.12",
-    "chokidar": "^5.0.0",
+    "chokidar": "^6.0.1",
     "cross-env": "^10.1.0",
     "daisyui": "^5.8.3",
     "eslint": "^10.17.0",
