@@ -120,8 +120,8 @@ importers:
         specifier: ^1.2.1
         version: 1.2.1
       remark-footnotes:
-        specifier: ~2.0.0
-        version: 2.0.0
+        specifier: ~5.0.0
+        version: 5.0.0
       sharp:
         specifier: ^0.35.5
         version: 0.35.6(@types/node@26.6.12)
@@ -3983,8 +3983,9 @@ packages:
   remark-fff@1.2.1:
     resolution: {integrity: sha512-Pk55/Et12JA75lqy4lYfqmlr/cLrdvKyFvmp7SrH4x06Kh6u1N/sOKjyfBzVr02wg6vBPP7Jur06WIMapYhkNg==}
 
-  remark-footnotes@2.0.0:
-    resolution: {integrity: sha512-3Clt8ZMH75Ayjp9q4CorNeyjwIxHFcTkaektplKGl2A1jNGEUey8cKL0ZC5vJwfcD5GFGsNLImLG/NGzWIzoMQ==}
+  remark-footnotes@5.0.0:
+    resolution: {integrity: sha512-bmRA8Xel4YZA5PphUOdamG3Cf3BshoGZQlwVqF+bv0Ei1/b9ETOSyoKtpVAk8zIRJ2dAwio2HFnbC9wjLmy02A==}
+    deprecated: 'Deprecated: use `remark-gfm`'
 
   require-from-string@2.0.2:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
@@ -8724,7 +8725,7 @@ snapshots:
       fff-flavored-frontmatter: 1.2.1
       unified: 11.0.5
 
-  remark-footnotes@2.0.0: {}
+  remark-footnotes@5.0.0: {}
 
   require-from-string@2.0.2: {}
 
