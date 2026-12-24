@@ -11,7 +11,7 @@ const markdownRequire = createRequire(antfu.resolve('@eslint/markdown'))
 const mathRequire = createRequire(markdownRequire.resolve('micromark-extension-math'))
 
 test('scoped selector-parser upgrade preserves typography selector transformations', async () => {
-  assert.equal(typography('postcss-selector-parser/package.json').version, '7.1.6')
+  assert.equal(typography('postcss-selector-parser/package.json').version, '7.1.8')
   const { commonTrailingPseudos } = typography('./utils.js')
   const fixtures = JSON.parse(await fs.readFile(new URL('./fixtures/typography-selectors.json', import.meta.url), 'utf8'))
   for (const { selector, result } of fixtures)
