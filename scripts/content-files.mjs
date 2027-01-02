@@ -37,13 +37,16 @@ export class ContentFiles {
 
   async copy(source) {
     const data = await fs.readFile(path.join(this.root, source))
-    for (const file of this.destinations(source)) {
-      const target = await this.existing(file)
-      await fs.mkdir(path.dirname(target), { recursive: true })
-      await fs.writeFile(target, data)
-      this.files[file] = digest(data)
-      await this.save()
-    }
+    for (const file of this.destinations(source))
+      await this.writeOwned(file, data)
+  }
+
+  async writeOwned(file, data) {
+    const target = await this.existing(file)
+    await fs.mkdir(path.dirname(target), { recursive: true })
+    await fs.writeFile(target, data)
+    this.files[file] = digest(data)
+    await this.save()
   }
 
   destinations(source) {

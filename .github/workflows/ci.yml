@@ -16,7 +16,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,4 +36,20 @@ jobs:
       - run: pnpm clean
       - run: pnpm lint
       - run: pnpm verify:build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e:prepare --reuse-build
+      - run: pnpm test:e2e
+      - if: github.event_name == 'workflow_dispatch'
+        run: pnpm exec playwright install --with-deps firefox webkit
+      - if: github.event_name == 'workflow_dispatch'
+        run: pnpm exec playwright test --project=firefox --project=webkit
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: browser-regression-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
       - run: git diff --exit-code

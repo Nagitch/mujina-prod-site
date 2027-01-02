@@ -6,7 +6,7 @@
   "packageManager": "pnpm@10.34.7",
   "author": "Nagitch",
   "contributors": [
-    "藍+85CD (Urara upstream author)"
+    "\u85cd+85CD (Urara upstream author)"
   ],
   "license": "WTFPL",
   "homepage": "https://www.mujina-prod.com/",
@@ -37,7 +37,12 @@
     "urara:build": "node urara.js build",
     "urara:watch": "node urara.js watch",
     "verify:build": "node scripts/verify-build.mjs",
-    "verify:install-policy": "node scripts/verify-install-policy.mjs"
+    "verify:install-policy": "node scripts/verify-install-policy.mjs",
+    "test:e2e:prepare": "node scripts/prepare-e2e.mjs",
+    "test:e2e": "playwright test --project=chromium-desktop --project=chromium-mobile",
+    "test:e2e:all": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:compare": "node scripts/compare-browser-builds.mjs"
   },
   "dependencies": {
     "@vfx-js/core": "^1.7.0"
@@ -46,6 +51,7 @@
     "@antfu/eslint-config": "^9.5.1",
     "@iconify-json/heroicons-outline": "^1.2.1",
     "@iconify-json/heroicons-solid": "^1.2.1",
+    "@playwright/test": "1.66.1",
     "@sveltejs/adapter-node": "^6.0.8",
     "@sveltejs/adapter-static": "^4.0.2",
     "@sveltejs/adapter-vercel": "^7.0.5",
@@ -65,16 +71,20 @@
     "eslint-plugin-svelte": "^3.24.1",
     "fff-flavored-frontmatter": "^1.2.1",
     "github-slugger": "^2.0.0",
+    "hast-util-to-html": "9.0.7",
     "jiti": "^2",
     "mdast-util-to-string": "^4.0.0",
-    "mdsvex": "^0.12.8",
     "npm-run-all2": "^9.1.0",
     "postcss": "^8.5.35",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-external-links": "^3.0.0",
-    "rehype-slug": "^6.0.0",
+    "rehype-sanitize": "^6.0.0",
     "remark-fff": "^1.2.1",
-    "remark-footnotes": "~2.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "remark-smartypants": "^3.1.0",
     "sharp": "^0.35.6",
     "shiki": "^4.8.2",
     "svelte": "^5.63.0",
@@ -83,13 +93,16 @@
     "tailwindcss": "^4.3.5",
     "tslib": "^2.9.1",
     "typescript": "^6.0.3",
+    "unified": "11.0.5",
     "unist-util-visit": "^5.2.0",
     "unocss": "^66.15.0",
+    "vfile": "6.0.3",
     "vite": "^8.4.6",
     "vite-imagetools": "^12.0.2",
     "workbox-build": "^7.4.1",
     "workbox-core": "7.4.1",
     "workbox-precaching": "7.4.1",
-    "workbox-window": "^7.4.1"
+    "workbox-window": "^7.4.1",
+    "yaml": "2.9.1"
   }
 }

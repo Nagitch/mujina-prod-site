@@ -24,3 +24,8 @@ src/static
 urara.js
 .urara-generated.json
 .urara-generated.json.tmp
+
+# Browser regression outputs
+.e2e/
+playwright-report/
+test-results/
