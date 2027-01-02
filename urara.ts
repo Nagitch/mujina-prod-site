@@ -1,3 +1,4 @@
+import fs from 'node:fs/promises'
 import process from 'node:process'
 import chokidar from 'chokidar'
 
@@ -10,6 +11,11 @@ switch (process.argv[2]) {
   case 'build':
     await content.clean()
     await content.build()
+    if (process.env.E2E_MARKDOWN_FIXTURE === '1') {
+      if (process.env.ADAPTER !== 'static' || process.env.VERCEL)
+        throw new Error('E2E fixture requires a local static test build')
+      await content.writeOwned('src/routes/blog/markdown-regression/+page.svelte.md', await fs.readFile('tests/e2e/fixtures/markdown.md'))
+    }
     break
   case 'clean':
     await content.clean()

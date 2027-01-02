@@ -36,7 +36,7 @@ See [publishing and supply-chain operations](docs/publishing-security.md).
 | `scripts/content-files.mjs`, `urara.ts` | Content copying and safe cleanup |
 | `tests/`, `scripts/verify-*.mjs` | Regression and generated-output validation |
 
-SvelteKit/Svelte render pages; mdsvex compiles articles, Shiki highlights standard
+SvelteKit/Svelte render pages; unified/remark-gfm compile articles, Shiki highlights standard
 code fences, and vite-imagetools/Sharp generate article images. Vercel is the
 production publisher; static output is also built for local validation.
 Node adapter output can be tested with `pnpm start`.
@@ -67,6 +67,10 @@ Headings create the table of contents. Use standard fenced code blocks with a
 language name; the removed Twoslash extensions are not supported. Put images
 beside the article and use relative Markdown links. Check generated images,
 code, tables and heading links in the preview at desktop and mobile widths.
+Use named GFM footnotes (`[^label]` and a corresponding definition); legacy
+inline footnotes and raw HTML are not supported. See the
+[Markdown architecture](docs/markdown-architecture.md) and
+[browser regression specification](docs/browser-regression.md).
 
 Keep unfinished writing on a separate branch. `unlisted` removes an article
 from listings, feeds, sitemap and offline selection, but its direct URL can

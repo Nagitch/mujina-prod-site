@@ -6,12 +6,11 @@ import { sveltekit } from '@sveltejs/kit/vite'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 
 import tailwindcss from '@tailwindcss/vite'
-import { mdsvex } from 'mdsvex'
 import unoCSS from 'unocss/vite'
 import { defineConfig } from 'vite'
 import { imagetools } from 'vite-imagetools'
 
-import mdsvexConfig from './mdsvex.config.js'
+import { extensions, markdownPreprocess } from './scripts/markdown.mjs'
 import { withPwa } from './scripts/pwa-adapter.ts'
 
 import unoConfig from './uno.config.ts'
@@ -37,8 +36,8 @@ export default defineConfig({
     unoCSS(unoConfig),
     imagetools(),
     sveltekit({
-      extensions: ['.svelte', ...(mdsvexConfig.extensions ?? [])],
-      preprocess: [mdsvex(mdsvexConfig), vitePreprocess()],
+      extensions: ['.svelte', ...extensions],
+      preprocess: [markdownPreprocess(), vitePreprocess()],
       paths: { relative: false },
       files: { serviceWorker: 'src/sw.ts' },
       serviceWorker: { register: false },
